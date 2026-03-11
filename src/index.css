@@ -1,0 +1,99 @@
+@import "tailwindcss";
+html, body, #root {
+  margin: 0;
+  padding: 0;
+  background-color: white !important;
+  color: #0f172a;
+  min-height: 100%;
+}
+/* Global Styles */
+html {
+  scroll-behavior: smooth;
+}
+body {
+  margin: 0;
+  padding: 0;
+  background-color: white;
+  color: #1e3a8a;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Subtle animated background glow */
+body::before {
+  content: "";
+  position: fixed;
+  top: -200px;
+  left: -200px;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(56,189,248,0.15), transparent 70%);
+  filter: blur(100px);
+  z-index: -1;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  bottom: -200px;
+  right: -200px;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(0,255,200,0.1), transparent 70%);
+  filter: blur(120px);
+  z-index: -1;
+}
+/* ===== Futuristic Grid Background ===== */
+
+body {
+  background-color: #0b1220;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+/* Neon Glow Blobs */
+
+body::before {
+  content: "";
+  position: fixed;
+  top: -200px;
+  left: -200px;
+  width: 700px;
+  height: 700px;
+  background: radial-gradient(circle, rgba(0,255,255,0.15), transparent 70%);
+  filter: blur(120px);
+  animation: floatGlow 10s ease-in-out infinite alternate;
+  z-index: -1;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  bottom: -200px;
+  right: -200px;
+  width: 700px;
+  height: 700px;
+  background: radial-gradient(circle, rgba(0,200,255,0.12), transparent 70%);
+  filter: blur(150px);
+  animation: floatGlow 12s ease-in-out infinite alternate-reverse;
+  z-index: -1;
+}
+
+@keyframes floatGlow {
+  0% { transform: translateY(0px) translateX(0px); }
+  100% { transform: translateY(40px) translateX(30px); }
+}
+@keyframes gradient-x {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.animate-gradient-x {
+  background-size: 200% 200%;
+  animation: gradient-x 6s ease infinite;
+}
